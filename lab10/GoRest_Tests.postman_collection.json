@@ -1,0 +1,441 @@
+{
+  "info": {
+    "name": "GoRest API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01_GET Users List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is array\", () => pm.expect(pm.response.json()).to.be.an('array'));",
+              "pm.test(\"Has at least 1 user\", () => pm.expect(pm.response.json().length).to.be.greaterThan(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users"]
+        }
+      }
+    },
+    {
+      "name": "02_GET Non-existent User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error message\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.message).to.include(\"Resource not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/99999",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users", "99999"]
+        }
+      }
+    },
+    {
+      "name": "03_POST Create User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"User created successfully\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.name).to.eql(\"Ivan Ivanov\");",
+              "    pm.expect(response.gender).to.eql(\"male\");",
+              "    pm.expect(response.status).to.eql(\"active\");",
+              "    pm.expect(response.email).to.include(\"@example.com\");",
+              "    pm.collectionVariables.set(\"userId\", response.id);",
+              "});",
+              "pm.test(\"Response has all required fields\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.have.all.keys('id', 'name', 'email', 'gender', 'status');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Ivan Ivanov\",\n    \"gender\": \"male\",\n    \"email\": \"ivan.test.{{$timestamp}}@example.com\",\n    \"status\": \"active\"\n}"
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users"]
+        }
+      }
+    },
+    {
+      "name": "04_GET User by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Returns correct user\", () => {",
+              "    const response = pm.response.json();",
+              "    const userId = parseInt(pm.collectionVariables.get(\"userId\"));",
+              "    pm.expect(response.id).to.eql(userId);",
+              "});",
+              "pm.test(\"User has all fields\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.have.all.keys('id', 'name', 'email', 'gender', 'status');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/{{userId}}",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "05_PUT Update User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"User name updated\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.name).to.eql(\"Ivan Updated\");",
+              "    pm.expect(response.status).to.eql(\"active\");",
+              "});",
+              "pm.test(\"ID unchanged\", () => {",
+              "    const response = pm.response.json();",
+              "    const userId = parseInt(pm.collectionVariables.get(\"userId\"));",
+              "    pm.expect(response.id).to.eql(userId);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Ivan Updated\",\n    \"status\": \"active\"\n}"
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/{{userId}}",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "06_DELETE User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Response body is empty\", () => pm.expect(pm.response.text()).to.be.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/{{userId}}",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "07_GET Deleted User (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Resource not found message\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.message).to.include(\"Resource not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/{{userId}}",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "08_POST Invalid Email (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Email validation error\", () => {",
+              "    const response = pm.response.json();",
+              "    const emailError = response.find(err => err.field === \"email\");",
+              "    pm.expect(emailError).to.exist;",
+              "    pm.expect(emailError.message).to.include(\"is invalid\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Invalid User\",\n    \"email\": \"bad-email\",\n    \"gender\": \"male\",\n    \"status\": \"active\"\n}"
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users"]
+        }
+      }
+    },
+    {
+      "name": "09_POST Empty Body (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Multiple validation errors\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.length).to.be.greaterThan(1);",
+              "    const fields = response.map(err => err.field);",
+              "    pm.expect(fields).to.include.members(['name', 'email', 'gender']);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users"]
+        }
+      }
+    },
+    {
+      "name": "10_POST Duplicate Email (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Duplicate email error\", () => {",
+              "    const response = pm.response.json();",
+              "    const emailError = response.find(err => err.field === \"email\");",
+              "    pm.expect(emailError).to.exist;",
+              "    pm.expect(emailError.message).to.include(\"has already been taken\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Duplicate Test\",\n    \"email\": \"ivan123@test.com\",\n    \"gender\": \"male\",\n    \"status\": \"active\"\n}"
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users"]
+        }
+      }
+    },
+    {
+      "name": "11_DELETE No Auth (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Authentication error\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.message).to.include(\"Authentication failed\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/12345",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users", "12345"]
+        }
+      }
+    },
+    {
+      "name": "12_GET Pagination Test (max 5 users)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Max 5 users per page\", () => {",
+              "    const users = pm.response.json();",
+              "    pm.expect(users.length).to.be.at.most(5);",
+              "});",
+              "pm.test(\"Response has pagination headers\", () => {",
+              "    pm.response.to.have.header(\"x-pagination-page\");",
+              "    pm.response.to.have.header(\"x-pagination-limit\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users?page=1&per_page=5",
+          "protocol": "https",
+          "host": ["gorest", "co", "in"],
+          "path": ["public", "v2", "users"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "per_page",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "da976645bb8e45e0e0a2426557caf3c71850df99a806a872ceeae580f3108750",
+      "type": "string"
+    },
+    {
+      "key": "baseUrl",
+      "value": "https://gorest.co.in/public/v2",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}

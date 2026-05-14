@@ -1,0 +1,62 @@
+[
+  {
+    "domain": ".automationexercise.com",
+    "expiry": 1792494150,
+    "httpOnly": false,
+    "name": "__eoi",
+    "path": "/",
+    "sameSite": "None",
+    "secure": true,
+    "value": "ID=5b4a4ecc287c4333:T=1776942150:RT=1776942150:S=AA-AfjZBWYfmsnjIQ-GDpZURKhWh"
+  },
+  {
+    "domain": ".automationexercise.com",
+    "expiry": 1810638150,
+    "httpOnly": false,
+    "name": "__gpi",
+    "path": "/",
+    "sameSite": "None",
+    "secure": true,
+    "value": "UID=000013a59c80c8a5:T=1776942150:RT=1776942150:S=ALNI_MaIlJQgLVyN1wOAJC-rA57o2NeQ0g"
+  },
+  {
+    "domain": "automationexercise.com",
+    "expiry": 1808391738,
+    "httpOnly": false,
+    "name": "csrftoken",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "12OOhQsvBv9XvroKaq0JOgN5Kwjt9GMq1CSqVuJ7SJQx9kcFGeIRNpFR4APJPAAY"
+  },
+  {
+    "domain": ".automationexercise.com",
+    "expiry": 1810638150,
+    "httpOnly": false,
+    "name": "__gads",
+    "path": "/",
+    "sameSite": "None",
+    "secure": true,
+    "value": "ID=3220118936bcc1ff:T=1776942150:RT=1776942150:S=ALNI_MafE5ubPJo4aTh-pJUqrx6y06WL3A"
+  },
+  {
+    "domain": ".automationexercise.com",
+    "expiry": 1810638151,
+    "httpOnly": false,
+    "name": "FCCDCF",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "%5Bnull%2Cnull%2Cnull%2Cnull%2Cnull%2Cnull%2C%5B%5B32%2C%22%5B%5C%22eb7aec70-89ee-4019-a97a-a660ad286d2e%5C%22%2C%5B1776942147%2C929000000%5D%5D%22%5D%5D%5D"
+  },
+  {
+    "domain": ".automationexercise.com",
+    "expiry": 1808478152,
+    "httpOnly": false,
+    "name": "FCNEC",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "%5B%5B%22AKsRol-VYULLiW7U9C-Ua1T6rH763DxQ7xGlcCRrJEEYFbmTwvTfxkLDJuV9Ze8wa6QEs_WaIw9aOlCvmG9v1fvNJTNXVQqPs3Zg5SAzPLFqKRqgCH857yIG0wdzSGLx_djb61WsuICPKFwca03XTlcZrTqsT1uQRQ%3D%3D%22%5D%5D"
+  }
+]
